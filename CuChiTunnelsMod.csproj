@@ -1,0 +1,57 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net471</TargetFramework>
+    <AssemblyName>CuChiTunnelsMod</AssemblyName>
+    <RootNamespace>CuChiTunnelsMod</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Optimize>true</Optimize>
+    <DebugType>portable</DebugType>
+    <ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>true</ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>
+    <ModOutputDir>$(ProjectDir)BuildOutput\CuChiTunnelsMod\</ModOutputDir>
+    <!-- Nếu máy có cài game, chỉ định GameLibsFolder trong Directory.Build.props; nếu không sẽ dùng thư mục lib\ chứa Stub Reference Assemblies -->
+    <GameLibsFolder Condition="'$(GameLibsFolder)' == ''">$(ProjectDir)lib</GameLibsFolder>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Gói Harmony công khai từ NuGet để hỗ trợ patching lúc runtime -->
+    <PackageReference Include="Lib.Harmony" Version="2.2.2">
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(GameLibsFolder)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp-firstpass">
+      <HintPath>$(GameLibsFolder)\Assembly-CSharp-firstpass.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(GameLibsFolder)\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(GameLibsFolder)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Loại trừ file mẫu cũ và mã nguồn tạo stub khỏi bản build mod -->
+    <Compile Remove="Patch.cs" />
+    <Compile Remove="stubs/**" />
+    <Compile Remove="BuildOutput/**" />
+    <None Include="mod.yaml" />
+    <None Include="mod_info.yaml" />
+  </ItemGroup>
+
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+    <MakeDir Directories="$(ModOutputDir)" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModOutputDir)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(ProjectDir)mod.yaml;$(ProjectDir)mod_info.yaml" DestinationFolder="$(ModOutputDir)" SkipUnchangedFiles="true" />
+  </Target>
+
+</Project>
