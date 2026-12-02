@@ -1,19 +1,10 @@
 // Reference stub for Assembly-CSharp-firstpass.dll (used for offline compilation without game installed)
-using HarmonyLib;
 using UnityEngine;
 
-namespace KMod
+public static class Strings
 {
-    public class Mod
-    {
-    }
-
-    public class UserMod2
-    {
-        public Mod mod { get; set; }
-        public Harmony harmony { get; set; }
-        public virtual void OnLoad(Harmony harmony) { }
-    }
+    public static void Add(params string[] value) { }
+    public static string Get(string key) { return key; }
 }
 
 public class LocString

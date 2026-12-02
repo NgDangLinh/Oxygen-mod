@@ -8,6 +8,7 @@
     <Optimize>true</Optimize>
     <DebugType>portable</DebugType>
     <ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>true</ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>
+    <AssemblySearchPaths>{HintPathFromItem};{TargetFrameworkDirectory};{RawFileName}</AssemblySearchPaths>
     <ModOutputDir>$(ProjectDir)BuildOutput\CuChiTunnelsMod\</ModOutputDir>
     <AutoDeployToGame Condition="'$(AutoDeployToGame)' == ''">true</AutoDeployToGame>
     <GameModDeployDir Condition="'$(GameModDeployDir)' == ''">$(USERPROFILE)\Documents\Klei\OxygenNotIncluded\mods\local\CuChiTunnelsMod\</GameModDeployDir>
@@ -15,8 +16,15 @@
     <GameLibsFolder Condition="'$(GameLibsFolder)' == ''">$(ProjectDir)lib</GameLibsFolder>
   </PropertyGroup>
 
-  <ItemGroup>
-    <!-- Gói Harmony công khai từ NuGet để hỗ trợ patching lúc runtime -->
+  <ItemGroup Condition="Exists('$(GameLibsFolder)\0Harmony.dll')">
+    <Reference Include="0Harmony">
+      <HintPath>$(GameLibsFolder)\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup Condition="!Exists('$(GameLibsFolder)\0Harmony.dll')">
+    <!-- Gói Harmony công khai từ NuGet để hỗ trợ patching lúc runtime khi build offline -->
     <PackageReference Include="Lib.Harmony" Version="2.2.2">
       <ExcludeAssets>runtime</ExcludeAssets>
     </PackageReference>
@@ -46,6 +54,7 @@
     <Compile Remove="stubs/**" />
     <Compile Remove="tests/**" />
     <Compile Remove="BuildOutput/**" />
+    <None Remove="lib/**" />
     <None Include="mod.yaml" />
     <None Include="mod_info.yaml" />
   </ItemGroup>
