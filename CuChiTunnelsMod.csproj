@@ -9,6 +9,8 @@
     <DebugType>portable</DebugType>
     <ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>true</ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>
     <ModOutputDir>$(ProjectDir)BuildOutput\CuChiTunnelsMod\</ModOutputDir>
+    <AutoDeployToGame Condition="'$(AutoDeployToGame)' == ''">true</AutoDeployToGame>
+    <GameModDeployDir Condition="'$(GameModDeployDir)' == ''">$(USERPROFILE)\Documents\Klei\OxygenNotIncluded\mods\local\CuChiTunnelsMod\</GameModDeployDir>
     <!-- Nếu máy có cài game, chỉ định GameLibsFolder trong Directory.Build.props; nếu không sẽ dùng thư mục lib\ chứa Stub Reference Assemblies -->
     <GameLibsFolder Condition="'$(GameLibsFolder)' == ''">$(ProjectDir)lib</GameLibsFolder>
   </PropertyGroup>
@@ -40,9 +42,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- Loại trừ file mẫu cũ và mã nguồn tạo stub khỏi bản build mod -->
-    <Compile Remove="Patch.cs" />
+    <!-- Loại trừ mã nguồn tạo stub, unit tests và build output khỏi bản build mod -->
     <Compile Remove="stubs/**" />
+    <Compile Remove="tests/**" />
     <Compile Remove="BuildOutput/**" />
     <None Include="mod.yaml" />
     <None Include="mod_info.yaml" />
@@ -52,6 +54,13 @@
     <MakeDir Directories="$(ModOutputDir)" />
     <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModOutputDir)" SkipUnchangedFiles="true" />
     <Copy SourceFiles="$(ProjectDir)mod.yaml;$(ProjectDir)mod_info.yaml" DestinationFolder="$(ModOutputDir)" SkipUnchangedFiles="true" />
+
+    <!-- Tự động deploy vào thư mục local mods của game khi AutoDeployToGame=true -->
+    <MakeDir Directories="$(GameModDeployDir)" Condition="'$(AutoDeployToGame)' == 'true'" />
+    <Copy SourceFiles="$(TargetPath);$(ProjectDir)mod.yaml;$(ProjectDir)mod_info.yaml"
+          DestinationFolder="$(GameModDeployDir)"
+          SkipUnchangedFiles="true"
+          Condition="'$(AutoDeployToGame)' == 'true'" />
   </Target>
 
 </Project>

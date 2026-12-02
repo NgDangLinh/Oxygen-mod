@@ -1,6 +1,9 @@
+using System.Runtime.CompilerServices;
 using HarmonyLib;
 using KMod;
 using UnityEngine;
+
+[assembly: InternalsVisibleTo("CuChiTunnelsMod.Tests")]
 
 namespace CuChiTunnelsMod
 {

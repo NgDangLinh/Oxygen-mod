@@ -1,3 +1,4 @@
+using CuChiTunnelsMod.Config;
 using HarmonyLib;
 
 namespace CuChiTunnelsMod.Patches
@@ -9,8 +10,15 @@ namespace CuChiTunnelsMod.Patches
     /// </summary>
     public static class CuChiSurvivalPatch
     {
-        private const float DigSpeedMultiplier = 1.20f;
-        private const float OxygenConsumptionMultiplier = 0.85f;
+        internal static float CalculateDigTime(float baseDigTime)
+        {
+            return baseDigTime > 0f ? baseDigTime / CuChiConfig.DigSpeedMultiplier : baseDigTime;
+        }
+
+        internal static float CalculateOxygenRate(float baseRate)
+        {
+            return baseRate > 0f ? baseRate * CuChiConfig.OxygenConsumptionMultiplier : baseRate;
+        }
 
         /// <summary>
         /// Giảm thời gian đào mỗi ô đất tương ứng với +20% tốc độ đào.
@@ -20,10 +28,7 @@ namespace CuChiTunnelsMod.Patches
         {
             public static void Postfix(ref float __result)
             {
-                if (__result > 0f)
-                {
-                    __result /= DigSpeedMultiplier;
-                }
+                __result = CalculateDigTime(__result);
             }
         }
 
@@ -37,7 +42,7 @@ namespace CuChiTunnelsMod.Patches
             {
                 if (__instance != null)
                 {
-                    __instance.consumptionRate *= OxygenConsumptionMultiplier;
+                    __instance.consumptionRate = CalculateOxygenRate(__instance.consumptionRate);
                 }
             }
         }

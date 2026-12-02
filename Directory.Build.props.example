@@ -1,0 +1,10 @@
+<Project>
+  <PropertyGroup>
+    <!-- Bỏ comment và chỉnh đường dẫn nếu muốn dùng DLL thật từ thư mục cài game -->
+    <!-- <GameLibsFolder>C:\Program Files (x86)\Steam\steamapps\common\OxygenNotIncluded\OxygenNotIncluded_Data\Managed</GameLibsFolder> -->
+
+    <!-- Bật tự động copy mod vào thư mục local mods của game (đặt false nếu muốn tắt) -->
+    <AutoDeployToGame>true</AutoDeployToGame>
+    <GameModDeployDir>$(USERPROFILE)\Documents\Klei\OxygenNotIncluded\mods\local\CuChiTunnelsMod\</GameModDeployDir>
+  </PropertyGroup>
+</Project>
